@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#203c66">
+<meta name="theme-color" content="#8acdf9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Expense Tracker">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -74,6 +74,103 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
 #money-app #pwa-settings-open{width:40px;min-width:40px;padding:0;background:transparent;color:var(--sub);margin-left:5px}
 #money-app #pwa-settings-open .glyph{width:20px;height:20px}
 @media(max-width:750px){#money-app #pwa-settings-open{width:36px;min-width:36px;margin-left:0}}
+
+/* Expense-only v3: cleaner, flat, playful and compatible with the existing PWA */
+#money-app{--paper:light-dark(#f4f8ff,#101c2d);--panel:light-dark(#ffffff,#1d2b40);--entry:light-dark(#f5f9ff,#16253a);--ink:light-dark(#10284b,#edf4ff);--sub:light-dark(#687c9b,#a8bbd4);--line:light-dark(#e2ecf9,#30435d);--nav:light-dark(#2165d5,#9ecfff);--soft:light-dark(#e8f2ff,#273e5c)}
+#money-app .top{border-bottom:1px solid var(--line)}
+#money-app .logo{width:48px;height:48px;overflow:hidden;border-radius:13px;background:#8ccdf8}
+#money-app .logo img{width:100%;height:100%;object-fit:cover}
+#money-app .summary{background:#2162cc;color:#fff;padding:20px 22px;border-radius:20px}
+#money-app .summary-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:110px}
+#money-app .summary-primary{min-width:0}
+#money-app .big{font-size:clamp(27px,5vw,39px);white-space:nowrap;letter-spacing:-.7px}
+#money-app .budget-donut{--pct:0%;width:100px;height:100px;border-radius:50%;flex:none;background:conic-gradient(#8cf0c0 var(--pct),#77a5f0 var(--pct));display:grid;place-items:center}
+#money-app .budget-donut-inner{width:75%;height:75%;background:#2162cc;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;color:white;line-height:1.35}
+#money-app .budget-donut-inner strong{font-size:23px;font-variant-numeric:tabular-nums}
+#money-app .budget-donut-inner span{font-size:10px;color:#d5e5ff}
+#money-app .budget-track{margin-top:16px}
+#money-app .quick-panel{margin-bottom:16px}
+#money-app .quick-cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#money-app .quick-category{border:1px solid var(--line);background:var(--panel);border-radius:14px;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:center;padding:11px 3px;color:var(--ink)}
+#money-app .quick-category .icon{width:39px;height:39px;border-radius:13px}
+#money-app .quick-category .qc-name{font-size:11px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:100%}
+#money-app .quick-category .qc-value{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+#money-app .quick-select{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:8px}
+#money-app .quick-select button{min-width:0;min-height:90px;padding:8px 2px;border:1.5px solid var(--line);border-radius:14px;background:var(--entry);color:var(--ink);display:flex;flex-direction:column;gap:5px;font-size:11px}
+#money-app .quick-select button[aria-pressed=true]{border-color:var(--nav);background:var(--soft);color:var(--nav)}
+#money-app .quick-select .icon{width:40px;height:40px}
+#money-app .quick-select .quick-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#money-app .field-caption{font-size:13px;color:var(--sub)}
+#money-app .history-tools{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+#money-app .history-tools input{flex:1;margin-bottom:0}
+#money-app .history-tools select{width:160px;font-size:13px}
+#money-app .history-day{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 5px;margin-top:10px;border-bottom:1px solid var(--line);color:var(--sub);font-size:12px}
+#money-app .history-day strong{color:var(--ink);font-size:13px}
+#money-app .history-day + .row{border-bottom:1px solid var(--line)}
+#money-app .report-switch{display:flex;gap:5px;background:var(--soft);border-radius:16px;padding:5px;margin-bottom:16px}
+#money-app .report-switch button{flex:1;background:transparent;color:var(--sub);font-size:13px;min-height:41px}
+#money-app .report-switch button[aria-pressed=true]{background:var(--nav);color:var(--onnav);font-weight:600}
+#money-app .report-layout{align-items:start}
+#money-app .report-donut-wrap{display:flex;justify-content:center;margin:10px 0 22px}
+#money-app .report-donut{height:200px;width:200px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}
+#money-app .report-donut-center{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;width:68%;height:68%;background:var(--panel);color:var(--ink)}
+#money-app .report-donut-center strong{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+#money-app .report-donut-center span{font-size:11px;color:var(--sub)}
+#money-app .report-cat-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
+#money-app .report-cat-row:last-child{border-bottom:0}
+#money-app .report-cat-row .dot{width:11px;height:11px;border-radius:4px;flex:none}
+#money-app .report-cat-row .label{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#money-app .report-cat-row .num{font-variant-numeric:tabular-nums;font-weight:600}
+#money-app .report-cat-row .share{font-variant-numeric:tabular-nums;color:var(--sub);width:45px;text-align:right}
+#money-app .report-month-chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:8px;min-height:218px;padding:14px 4px 0;border-bottom:1px solid var(--line)}
+#money-app .chart-col{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;height:204px}
+#money-app .chart-val{font-size:10px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+#money-app .chart-bar{width:100%;max-width:40px;min-height:2px;background:#a8cdfd;border-radius:7px 7px 0 0}
+#money-app .chart-bar.selected{background:#2165d5}
+#money-app .chart-month{font-size:10px;color:var(--sub);white-space:nowrap}
+#money-app .report-insight{margin-top:16px;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:12px;color:var(--ink)}
+#money-app .report-budget-panel{margin-top:16px}
+#money-app .report-budget-figures{display:flex;justify-content:space-between;gap:12px;margin:13px 0 8px;font-weight:600;font-variant-numeric:tabular-nums}
+#money-app .report-budget-panel .track{height:9px}
+#money-app .report-budget-panel .fill{background:#65cfa3}
+#money-app .amount{color:var(--red)}
+#money-app .icon[data-tone="0"]{background:#ffe1e2;color:#f75c6a}
+#money-app .icon[data-tone="1"]{background:#ddecff;color:#2165d5}
+#money-app .icon[data-tone="2"]{background:#f6e5ff;color:#8d52d0}
+#money-app .icon[data-tone="3"]{background:#fff1bc;color:#c47a16}
+#money-app .icon[data-tone="4"]{background:#d9f5e9;color:#209b70}
+#money-app .icon[data-tone="5"]{background:#e7eeff;color:#5378c5}
+#money-app .icon .glyph{width:22px;height:22px}
+#money-app nav .nav-add{background:#2165d5;color:white}
+#money-app nav .nav-add[aria-pressed=true]{background:#174caa;color:white}
+#money-app .month-arrow{width:34px;min-width:34px}
+#money-app .heading-tools{flex-wrap:nowrap}
+@media(max-width:750px){
+ #money-app .top{padding:14px 15px 12px;gap:9px}
+ #money-app .top .theme-options button[data-theme="system"]{display:none}
+ #money-app .top .theme-options{margin-left:auto}
+ #money-app .top .brand{white-space:nowrap;font-size:17px}
+ #money-app main{padding:16px 15px calc(116px + env(safe-area-inset-bottom,0px))}
+ #money-app nav{grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 6px max(12px,env(safe-area-inset-bottom,0px));gap:2px}
+ #money-app nav button{font-size:10px;min-width:0;white-space:normal}
+ #money-app nav .nav-add{background:transparent;color:var(--nav);position:relative}
+ #money-app nav .nav-add .glyph{width:48px;height:48px;padding:10px;border-radius:50%;background:#2165d5;color:white;stroke-width:2.4}
+ #money-app nav .nav-add[aria-pressed=true]{background:transparent;color:var(--nav)}
+ #money-app nav .nav-add[aria-pressed=true] .glyph{background:#164ba6}
+ #money-app .quick-cats,#money-app .quick-select{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #money-app .history-tools{flex-direction:column;align-items:stretch}
+ #money-app .history-tools select{width:100%}
+ #money-app .report-layout{grid-template-columns:1fr}
+ #money-app .summary{padding:19px}
+ #money-app .budget-donut{width:88px;height:88px}
+ #money-app .budget-donut-inner strong{font-size:21px}
+ #money-app .summary-hero{min-height:90px}
+ #money-app .heading-tools .month{width:132px;min-height:40px;padding:7px 5px;font-size:11px}
+ #money-app .heading-tools .icon-button{width:32px;min-width:32px}
+ #money-app .heading-tools .icon-button .glyph{width:17px;height:17px}
+ #money-app .head h2{font-size:20px}
+}
+@media(max-width:370px){#money-app .top .brand{font-size:16px}#money-app .quick-cats,#money-app .quick-select{gap:5px}#money-app .budget-donut{width:78px;height:78px}#money-app .budget-donut-inner strong{font-size:19px}#money-app .head h2{font-size:18px}}
 </style>
 </head>
 <body>
@@ -151,9 +248,12 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
 <symbol id="et-icon-ellipsis" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
 <symbol id="et-icon-trash-2" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M5 6l1 16h12l1-16M10 11v6m4-6v6"/></symbol>
 <symbol id="et-icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="et-icon-chart-bars" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></symbol>
+<symbol id="et-icon-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="et-icon-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
 </defs></svg>
 <header class="top">
-  <div class="logo"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#et-icon-wallet"></use></svg></div>
+  <div class="logo"><img src="./apple-touch-icon.png" alt="" width="48" height="48"></div>
   <div><div class="brand">Expense Tracker</div><div class="brand-sub">รายจ่ายส่วนตัว</div></div>
   <div class="theme-options" role="group" aria-label="รูปแบบการแสดงผล">
     <button type="button" data-theme="light" aria-label="โหมดสว่าง" title="โหมดสว่าง" aria-pressed="false"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-sun"></use></svg></button>
@@ -163,19 +263,20 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
 </header>
 <div class="layout">
 <nav aria-label="เมนูหลัก">
-  <button type="button" data-page="overview" aria-pressed="true"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-layout-dashboard"></use></svg><span>ภาพรวม</span></button>
+  <button type="button" data-page="overview" aria-pressed="true"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-house"></use></svg><span>หน้าหลัก</span></button>
+  <button type="button" data-page="reports" aria-pressed="false"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-chart-bars"></use></svg><span>สรุปผล</span></button>
+  <button type="button" data-page="add" class="nav-add" aria-pressed="false" aria-label="เพิ่มรายจ่าย"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-plus"></use></svg><span>เพิ่ม</span></button>
   <button type="button" data-page="history" aria-pressed="false"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-list"></use></svg><span>รายการ</span></button>
-  <button type="button" data-page="add" aria-pressed="false"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-circle-plus"></use></svg><span>เพิ่มรายการ</span></button>
   <button type="button" data-page="categories" aria-pressed="false"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-tags"></use></svg><span>หมวดหมู่</span></button>
 </nav>
 <main>
-<div class="head"><h2 id="money-title">ภาพรวม</h2><div class="heading-tools"><select class="month" id="money-month" aria-label="เลือกเดือน"></select><button id="money-reload" class="icon-button" type="button" aria-label="รีเฟรชข้อมูล"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-refresh-cw"></use></svg></button></div></div>
+<div class="head"><h2 id="money-title">หน้าหลัก</h2><div class="heading-tools"><button type="button" class="icon-button month-arrow" id="month-prev" aria-label="เดือนก่อนหน้า"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-chevron-left"></use></svg></button><select class="month" id="money-month" aria-label="เลือกเดือน"></select><button type="button" class="icon-button month-arrow" id="month-next" aria-label="เดือนถัดไป"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-chevron-right"></use></svg></button><button id="money-reload" class="icon-button" type="button" aria-label="รีเฟรชข้อมูล"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-refresh-cw"></use></svg></button></div></div>
 <div id="money-sync" role="status" aria-live="polite">กำลังโหลดข้อมูล…</div>
 <div id="money-feedback" class="feedback" role="status" aria-live="polite"></div>
 <div id="money-warning" class="warning" role="status" hidden></div>
 <section id="money-overview">
   <div class="summary"><div class="budget-top"><small>รายจ่ายเดือนนี้</small><button id="money-budget-edit" type="button" aria-expanded="false" aria-controls="money-budget-form">แก้ไขงบ</button></div>
-    <div class="big" id="money-total">—</div><small id="money-count"></small>
+    <div class="summary-hero"><div class="summary-primary"><div class="big" id="money-total">—</div><small id="money-count"></small></div><div class="budget-donut" id="money-budget-donut" role="img" aria-label="ความคืบหน้าการใช้งบประมาณ"><div class="budget-donut-inner"><strong id="money-donut-pct">—</strong><span>ของงบ</span></div></div></div>
     <div id="money-budget-summary" aria-live="polite"><div class="split"><div><small>งบประมาณ</small><div class="sum-value" id="money-budget-value">—</div></div><div><small id="money-remaining-label">งบคงเหลือ</small><div class="sum-value" id="money-remaining">—</div></div></div>
     <div id="money-budget-meter" class="budget-track" role="progressbar" aria-label="รายจ่ายเทียบกับงบ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="money-budget-fill" class="budget-fill"></div></div>
     <div class="budget-caption"><span id="money-budget-percent"></span><span class="budget-state" id="money-budget-state"></span></div></div>
@@ -184,16 +285,26 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
     <label>งบประมาณ (บาท)<input id="money-budget-input" class="comma-input" type="text" inputmode="decimal" autocomplete="off" maxlength="16" required placeholder="เช่น 12,000"></label>
     <div class="muted" style="margin-top:8px">ใช้สำหรับเดือนที่เลือก</div><div class="budget-actions"><button type="submit" class="primary">บันทึกงบประมาณ</button><button type="button" id="money-budget-cancel">ยกเลิก</button></div>
   </form>
+  <div class="panel quick-panel"><div class="panel-head"><h3>หมวดหมู่เดือนนี้</h3><button type="button" class="plain" data-page="reports">ดูสรุป</button></div><div id="money-quick-cats" class="quick-cats"></div></div>
   <div class="split content">
     <div class="panel"><div class="panel-head"><h3>รายจ่ายตามหมวดหมู่</h3><span class="muted">บาท</span></div><div id="money-bars"></div></div>
     <div class="panel"><div class="panel-head"><h3>รายการล่าสุด</h3><button class="plain" type="button" data-page="history">ดูทั้งหมด</button></div><div id="money-recent"></div></div>
   </div>
   <div class="bottom-add"><button class="primary" type="button" data-page="add"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-plus"></use></svg>บันทึกรายจ่าย</button></div>
 </section>
-<section id="money-history" hidden><div class="panel"><input id="money-search" class="search" placeholder="ค้นหารายการหรือหมวดหมู่" aria-label="ค้นหารายการ"><div id="money-list"></div></div></section>
+<section id="money-reports" hidden>
+ <div class="report-switch" role="group" aria-label="ช่วงเวลารายงาน"><button type="button" data-report="month" aria-pressed="true">รายเดือน</button><button type="button" data-report="3" aria-pressed="false">3 เดือน</button><button type="button" data-report="year" aria-pressed="false">ทั้งปี</button></div>
+ <div class="split content report-layout">
+  <div class="panel"><div class="panel-head"><h3>สัดส่วนรายจ่าย</h3><span id="report-range-label" class="muted"></span></div><div class="report-donut-wrap"><div class="report-donut" id="report-donut"><div class="report-donut-center"><strong id="report-total">—</strong><span>รายจ่ายทั้งหมด</span></div></div></div><div id="report-categories" class="report-categories"></div></div>
+  <div class="panel"><div class="panel-head"><h3>รายจ่ายย้อนหลัง 6 เดือน</h3><span class="muted">บาท</span></div><div id="report-month-chart" class="report-month-chart"></div><div class="report-insight" id="report-insight"></div></div>
+ </div>
+ <div class="panel report-budget-panel"><h3>เปรียบเทียบกับงบประมาณ</h3><div class="report-budget-figures"><span id="report-budget-spent">—</span><span id="report-budget-target">—</span></div><div class="track"><div class="fill" id="report-budget-fill"></div></div><div id="report-budget-caption" class="muted" style="margin-top:9px"></div></div>
+</section>
+<section id="money-history" hidden><div class="panel"><div class="history-tools"><input id="money-search" class="search" placeholder="ค้นหารายจ่ายหรือหมวดหมู่" aria-label="ค้นหารายการ"><select id="history-category" aria-label="กรองหมวดหมู่"><option value="">ทุกหมวดหมู่</option></select></div><div id="money-list"></div></div></section>
 <section id="money-add" hidden>
   <form id="money-form" class="panel"><div class="form-grid">
     <label class="full">จำนวนเงิน (บาท)<input class="money-input comma-input" id="money-amount" type="text" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0.00" required></label>
+    <div class="full"><div class="field-caption">เลือกหมวดหมู่</div><div id="money-quick-select" class="quick-select" role="group" aria-label="เลือกหมวดหมู่แบบรวดเร็ว"></div></div>
     <label>หมวดหมู่<div class="category-select-wrap"><span id="money-category-preview" class="category-preview" aria-hidden="true"></span><select id="money-category" required></select></div></label>
     <label>วันที่<input id="money-date" type="date" min="1900-01-01" required></label>
     <label class="full">บันทึกเพิ่มเติม (ไม่บังคับ)<input id="money-note" maxlength="200" placeholder="ระบุรายละเอียด"></label>
@@ -228,6 +339,8 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
   let state={expenses:[],categories:[],budgets:[]},busy=false,loaded=false,currentPage='overview';
   let editExpense=null,expenseId=uuid(),editCategory=null,categoryId=uuid(),budgetVersion='';
   let selectedIcon='tag',iconChosenManually=false,deleteCategoryRef=null,deleteCategoryCount=0;
+  let reportRange='month';
+  const REPORT_PALETTE=['#fa7a82','#3287ed','#f9c64e','#ab72df','#52cfa1','#8fabc8','#ed9e63','#6cbdff'];
   const ICON_GROUPS=[
     {name:'อาหารและการใช้ชีวิต',items:[['utensils','อาหาร'],['coffee','กาแฟ'],['shopping-cart','ของใช้'],['shopping-bag','ช้อปปิ้ง'],['shirt','เสื้อผ้า'],['scissors','เสริมสวย'],['gift','ของขวัญ'],['tag','ทั่วไป']]},
     {name:'บ้านและค่าใช้จ่ายประจำ',items:[['house','บ้าน'],['receipt','บิล'],['smartphone','มือถือ'],['wifi','อินเทอร์เน็ต'],['droplets','ค่าน้ำ'],['zap','ค่าไฟ'],['credit-card','บัตรเครดิต'],['wallet','กระเป๋าเงิน']]},
@@ -266,7 +379,7 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
   function uuid(){return window.crypto?.randomUUID?window.crypto.randomUUID():Array.from(window.crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('');}
   function today(){const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(k=>parts.find(v=>v.type===k).value).join('-');}
   function notice(message,error=false){const el=q('#money-feedback');el.textContent=message;el.classList.toggle('error',error);el.setAttribute('role',error?'alert':'status');}
-  const PWA_CONFIG_KEY='et-pwa-connection-v2';
+  const PWA_CONFIG_KEY='et-pwa-connection-v2'; // preserve existing user credentials
   const pwaSetup=document.getElementById('pwa-setup');
   const pwaForm=document.getElementById('pwa-setup-form');
   const pwaWorker=document.getElementById('pwa-worker');
@@ -342,27 +455,70 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
     q('#money-month').value=validMonth(selected)&&months.has(selected)?selected:today().slice(0,7);
   }
   function catName(id){return state.categories.find(c=>c.id===id)?.name||'ไม่พบหมวดหมู่';}
-  function updateCategoryOptions(){const selected=q('#money-category').value;q('#money-category').replaceChildren(...state.categories.map(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;return o;}));if(state.categories.some(c=>c.id===selected))q('#money-category').value=selected;updateExpenseCategoryPreview();}
+  function updateCategoryOptions(){const selected=q('#money-category').value;q('#money-category').replaceChildren(...state.categories.map(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;return o;}));if(state.categories.some(c=>c.id===selected))q('#money-category').value=selected;
+    q('#history-category').replaceChildren(element('option','', 'ทุกหมวดหมู่'),...state.categories.map(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;return o;}));
+    q('#history-category').firstElementChild.value='';updateExpenseCategoryPreview();renderQuickSelect();}
   function updateExpenseCategoryPreview(){q('#money-category-preview').replaceChildren(iconNode(categoryIcon(q('#money-category').value)));}
   function monthRows(){return state.expenses.filter(e=>e.date.slice(0,7)===q('#money-month').value).sort((a,b)=>b.date.localeCompare(a.date)||String(b.createdAt).localeCompare(String(a.createdAt)));}
   function sum(items){return items.reduce((s,e)=>s+Math.round(e.amount*100),0)/100;}
   function element(tag,cls,text){const e=document.createElement(tag);e.className=cls;if(text!==undefined)e.textContent=text;return e;}
   function iconNode(name){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),use=document.createElementNS('http://www.w3.org/2000/svg','use');svg.setAttribute('class','glyph');svg.setAttribute('aria-hidden','true');svg.setAttribute('viewBox','0 0 24 24');use.setAttribute('href','#et-icon-'+name);svg.append(use);return svg;}
   function categoryIcon(id){const cat=state.categories.find(c=>c.id===id);return cat&&ICON_NAMES.has(cat.icon)?cat.icon:inferIcon(cat?.name);}
-  function expenseRow(e,editable){const row=element('div','row'),icon=element('div','icon'),details=element('div','details');icon.append(iconNode(categoryIcon(e.categoryId)));details.append(element('div','',e.note||catName(e.categoryId)),element('div','muted',catName(e.categoryId)+' · '+displayDate(e.date)));row.append(icon,details,element('div','amount',money(e.amount)));if(editable){const b=element('button','plain');b.append(iconNode('pencil'));b.type='button';b.setAttribute('aria-label','แก้ไข '+(e.note||catName(e.categoryId)));b.addEventListener('click',()=>openExpense(e));row.append(b);}return row;}
+  function categoryTone(id){const index=state.categories.findIndex(c=>c.id===id);return String(Math.max(0,index)%6);}
+  function iconTile(id){const tile=element('div','icon');tile.dataset.tone=categoryTone(id);tile.append(iconNode(categoryIcon(id)));return tile;}
+  function renderQuickSelect(){const parent=q('#money-quick-select');const selected=q('#money-category').value;parent.replaceChildren(...state.categories.map(c=>{
+    const b=element('button','');b.type='button';b.setAttribute('aria-pressed',String(c.id===selected));b.title=c.name;b.append(iconTile(c.id),element('span','quick-name',c.name));b.addEventListener('click',()=>{q('#money-category').value=c.id;updateExpenseCategoryPreview();renderQuickSelect();});return b;
+  }));}
+  function expenseRow(e,editable){const row=element('div','row'),icon=iconTile(e.categoryId),details=element('div','details');details.append(element('div','',e.note||catName(e.categoryId)),element('div','muted',catName(e.categoryId)+' · '+displayDate(e.date)));row.append(icon,details,element('div','amount','−฿'+money(e.amount)));if(editable){const b=element('button','plain');b.append(iconNode('pencil'));b.type='button';b.setAttribute('aria-label','แก้ไข '+(e.note||catName(e.categoryId)));b.addEventListener('click',()=>openExpense(e));row.append(b);}return row;}
   function list(target,items,editable=false){target.replaceChildren(...items.map(e=>expenseRow(e,editable)));if(!items.length)target.append(element('div','empty','ไม่พบรายการ'));}
+  function groupedHistory(rows){const target=q('#money-list');target.replaceChildren();if(!rows.length){target.append(element('div','empty','ไม่พบรายการ'));return;}
+    let day='',group=[];
+    function appendDay(){if(!group.length)return;const head=element('div','history-day');head.append(element('strong','',day===today()?'วันนี้ · '+displayDate(day):displayDate(day)),element('span','', 'รวม ฿'+money(sum(group))));target.append(head,...group.map(e=>expenseRow(e,true)));}
+    for(const item of rows){if(item.date!==day){appendDay();day=item.date;group=[];}group.push(item);}appendDay();
+  }
+  function renderQuickCats(rows){const grouped=new Map();rows.forEach(e=>grouped.set(e.categoryId,(grouped.get(e.categoryId)||0)+Math.round(e.amount*100)));
+    const top=[...grouped].sort((a,b)=>b[1]-a[1]).slice(0,4);q('#money-quick-cats').replaceChildren(...top.map(([id,cents])=>{
+      const b=element('button','quick-category');b.type='button';b.title=catName(id);b.append(iconTile(id),element('span','qc-name',catName(id)),element('span','qc-value','฿'+money(cents/100)));b.addEventListener('click',()=>{q('#history-category').value=id;page('history');render();});return b;
+    }));if(!top.length)q('#money-quick-cats').append(element('div','empty','เดือนนี้ยังไม่มีรายจ่าย'));
+  }
+  function monthShift(offset){const current=q('#money-month').value;if(!validMonth(current))return;const [y,m]=current.split('-').map(Number);const d=new Date(Date.UTC(y,m-1+offset,1));const target=d.toISOString().slice(0,7);if(![...q('#money-month').options].some(o=>o.value===target))updateMonths(target);q('#money-month').value=target;closeBudget();render();}
+  function renderReports(){
+    const selected=q('#money-month').value,year=selected.slice(0,4);
+    const pivot=new Date(selected+'-01T12:00:00Z');const months=[];for(let i=5;i>=0;i--){const d=new Date(pivot);d.setUTCMonth(pivot.getUTCMonth()-i);months.push(d.toISOString().slice(0,7));}
+    let rangeMonths=[];if(reportRange==='month')rangeMonths=[selected];else if(reportRange==='3')rangeMonths=months.slice(-3);else rangeMonths=Array.from({length:12},(_,i)=>year+'-'+String(i+1).padStart(2,'0'));
+    const reportRows=state.expenses.filter(e=>rangeMonths.includes(e.date.slice(0,7))),total=sum(reportRows);
+    q('#report-range-label').textContent=reportRange==='month'?monthName(selected):reportRange==='3'?'ย้อนหลัง 3 เดือน':'ปี '+(Number(year)+543);
+    q('#report-total').textContent='฿'+money(total);
+    const sums=new Map();reportRows.forEach(e=>sums.set(e.categoryId,(sums.get(e.categoryId)||0)+Math.round(e.amount*100)));
+    let colors=[],current=0;const cats=[...sums].sort((a,b)=>b[1]-a[1]);cats.forEach(([id,cents],i)=>{const percent=total?cents/100/total*100:0;colors.push(`${REPORT_PALETTE[i%REPORT_PALETTE.length]} ${current}% ${current+percent}%`);current+=percent;});
+    q('#report-donut').style.background=total?'conic-gradient('+colors.join(',')+')':'var(--soft)';
+    q('#report-categories').replaceChildren(...cats.map(([id,cents],i)=>{
+      const r=element('div','report-cat-row'),dot=element('span','dot');dot.style.background=REPORT_PALETTE[i%REPORT_PALETTE.length];
+      r.append(dot,element('span','label',catName(id)),element('span','num','฿'+money(cents/100)),element('span','share',total?(cents/100/total*100).toFixed(1)+'%':'0%'));return r;
+    }));if(!cats.length)q('#report-categories').append(element('div','empty','ไม่มีรายจ่ายในช่วงเวลานี้'));
+    const totals=months.map(m=>sum(state.expenses.filter(e=>e.date.startsWith(m))));const max=Math.max(1,...totals);
+    q('#report-month-chart').replaceChildren(...months.map((m,i)=>{const col=element('div','chart-col'),bar=element('div','chart-bar'+(m===selected?' selected':''));const height=totals[i]?Math.max(4,Math.round(totals[i]/max*142)):2;bar.style.height=height+'px';bar.title=monthName(m)+' ฿'+money(totals[i]);col.append(element('div','chart-val',totals[i]>=1000?(totals[i]/1000).toFixed(1)+'k':money(totals[i]).replace('.00','')),bar,element('div','chart-month',new Intl.DateTimeFormat('th-TH',{month:'short'}).format(new Date(m+'-01T12:00:00+07:00'))));return col;}));
+    const past=totals.slice(0,-1).filter((v,i)=>months[i]!==selected),pastAverage=past.length?past.reduce((a,b)=>a+b,0)/past.length:0;
+    q('#report-insight').textContent=pastAverage>0?'เฉลี่ยช่วงก่อนหน้า ฿'+money(pastAverage)+' ต่อเดือน · เดือนที่เลือก '+(sum(monthRows())>pastAverage?'สูงกว่า':'ไม่เกิน')+'ค่าเฉลี่ย':'สรุปจากรายจ่ายที่บันทึกจริง ไม่มีการประมาณรายรับ';
+    const b=state.budgets.find(x=>x.month===selected),spent=sum(monthRows()),ratio=b?spent/b.amount*100:0;
+    q('#report-budget-spent').textContent='ใช้ไป ฿'+money(spent);q('#report-budget-target').textContent=b?'งบ ฿'+money(b.amount):'ยังไม่ได้ตั้งงบ';
+    q('#report-budget-fill').style.width=Math.min(100,ratio)+'%';q('#report-budget-caption').textContent=b?'ใช้ไป '+Math.round(ratio)+'% ของงบ'+(ratio>100?' · เกินงบประมาณ':''):'ตั้งงบได้จากหน้าหลัก';
+  }
   function render(){
     const rows=monthRows(),total=sum(rows),budget=state.budgets.find(b=>b.month===q('#money-month').value),remaining=budget?Math.round((budget.amount-total)*100)/100:null,pct=budget?total/budget.amount*100:0;
-    q('#money-total').replaceChildren(element('span','currency','฿'),document.createTextNode(money(total)));q('#money-count').textContent=rows.length+' รายการ';
+    q('#money-total').replaceChildren(element('span','currency','฿'),document.createTextNode(money(total)));q('#money-count').textContent=rows.length+' รายการ';const ringPct=budget?Math.max(0,Math.min(100,pct)):0;q('#money-budget-donut').style.setProperty('--pct',ringPct+'%');q('#money-donut-pct').textContent=budget?Math.round(pct)+'%':'—';q('#money-budget-donut').setAttribute('aria-label',budget?'ใช้ไป '+Math.round(pct)+'% ของงบ':'ยังไม่ได้ตั้งงบ');
     q('#money-budget-value').textContent=budget?money(budget.amount):'ยังไม่ได้ตั้งงบ';q('#money-budget-edit').textContent=budget?'แก้ไขงบ':'ตั้งงบ';q('#money-remaining-label').textContent=remaining!==null&&remaining<0?'เกินงบประมาณ':'งบคงเหลือ';q('#money-remaining').textContent=budget?money(Math.abs(remaining)):'—';
     const meter=q('#money-budget-meter');meter.hidden=!budget;meter.dataset.state=remaining!==null&&remaining<0?'over':pct>=80?'near':'normal';meter.setAttribute('aria-valuenow',String(Math.min(Math.max(pct,0),100)));meter.setAttribute('aria-valuetext','ใช้ไป '+money(pct)+'% ของงบ');q('#money-budget-fill').style.width=Math.min(Math.max(pct,0),100)+'%';q('#money-budget-percent').textContent=budget?'ใช้ไป '+money(pct)+'% ของงบ':'กำหนดงบประมาณรายเดือน';q('#money-budget-state').textContent=!budget?'':remaining<0?'เกินงบประมาณ':remaining===0?'ครบงบประมาณ':pct>=80?'ใกล้ถึงงบประมาณ':'';
     const grouped=new Map();rows.forEach(e=>grouped.set(e.categoryId,(grouped.get(e.categoryId)||0)+Math.round(e.amount*100)));
     q('#money-bars').replaceChildren(...[...grouped].sort((a,b)=>b[1]-a[1]).map(([id,cents])=>{const amount=cents/100,g=element('div','bar-group'),label=element('div','bar-label'),track=element('div','track'),fill=element('div','fill');const catLabel=element('span','bar-category');catLabel.append(iconNode(categoryIcon(id)),element('span','',catName(id)));label.append(catLabel,element('span','',money(amount)+' · '+Math.round(amount/total*100)+'%'));fill.style.width=amount/total*100+'%';track.append(fill);g.append(label,track);return g;}));if(!rows.length)q('#money-bars').append(element('div','empty','ยังไม่มีรายจ่ายในเดือนนี้'));
-    list(q('#money-recent'),rows.slice(0,3));const term=q('#money-search').value.trim().toLowerCase();list(q('#money-list'),rows.filter(e=>(e.note+' '+catName(e.categoryId)).toLowerCase().includes(term)),true);renderCategories();
+    renderQuickCats(rows);list(q('#money-recent'),rows.slice(0,3));const term=q('#money-search').value.trim().toLowerCase();const filter=q('#history-category').value;
+    groupedHistory([...state.expenses].sort((a,b)=>b.date.localeCompare(a.date)||String(b.createdAt).localeCompare(String(a.createdAt))).filter(e=>(!filter||e.categoryId===filter)&&(e.note+' '+catName(e.categoryId)).toLowerCase().includes(term)));
+    renderReports();renderCategories();
   }
-  function page(p){currentPage=p;['overview','history','add','categories'].forEach(k=>q('#money-'+k).hidden=k!==p);qa('nav [data-page]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.page===p)));q('#money-title').textContent={overview:'ภาพรวม',history:'รายการ',add:editExpense?'แก้ไขรายจ่าย':'เพิ่มรายจ่าย',categories:'หมวดหมู่'}[p];q('#money-month').hidden=p==='add'||p==='categories';window.scrollTo({top:0,behavior:'instant'});}
-  function resetExpense(){editExpense=null;expenseId=uuid();q('#money-amount').value='';q('#money-note').value='';q('#money-date').value=today();q('#money-date').max=today();q('#money-delete').hidden=true;q('#money-delete-confirm').hidden=true;q('.save').textContent='บันทึกรายจ่าย';}
-  function openExpense(e){notice('');editExpense=e;expenseId=e.id;q('#money-amount').value=formatForInput(e.amount);q('#money-category').value=e.categoryId;q('#money-note').value=e.note;q('#money-date').value=e.date;q('#money-date').max=today();q('#money-delete').hidden=false;q('#money-delete-confirm').hidden=true;q('.save').textContent='บันทึกการแก้ไข';page('add');}
+  function page(p){currentPage=p;['overview','reports','history','add','categories'].forEach(k=>q('#money-'+k).hidden=k!==p);qa('nav [data-page]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.page===p)));q('#money-title').textContent={overview:'หน้าหลัก',reports:'สรุปค่าใช้จ่าย',history:'รายการ',add:editExpense?'แก้ไขรายจ่าย':'เพิ่มรายจ่าย',categories:'หมวดหมู่'}[p];
+    const hideMonth=p==='add'||p==='categories'||p==='history';q('.heading-tools').hidden=hideMonth;window.scrollTo({top:0,behavior:'instant'});}
+  function resetExpense(){editExpense=null;expenseId=uuid();q('#money-amount').value='';q('#money-note').value='';q('#money-date').value=today();q('#money-date').max=today();q('#money-delete').hidden=true;q('#money-delete-confirm').hidden=true;q('.save').textContent='บันทึกรายจ่าย';renderQuickSelect();}
+  function openExpense(e){notice('');editExpense=e;expenseId=e.id;q('#money-amount').value=formatForInput(e.amount);q('#money-category').value=e.categoryId;q('#money-note').value=e.note;q('#money-date').value=e.date;q('#money-date').max=today();q('#money-delete').hidden=false;q('#money-delete-confirm').hidden=true;q('.save').textContent='บันทึกการแก้ไข';renderQuickSelect();page('add');}
   function closeBudget(){q('#money-budget-form').hidden=true;q('#money-budget-edit').setAttribute('aria-expanded','false');}
   // Input formatting: group thousands while typing, preserve decimals and caret position.
   function formatForInput(value){const n=Number(value);if(!Number.isFinite(n))return '';return new Intl.NumberFormat('en-US',{minimumFractionDigits:0,maximumFractionDigits:2}).format(n);}
@@ -384,8 +540,9 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
     return value;
   }
   qa('.comma-input').forEach(el=>el.addEventListener('input',()=>formatCommaInput(el)));
-  qa('[data-page]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.page==='add')resetExpense();notice('');page(b.dataset.page);}));
-  q('#money-month').addEventListener('change',()=>{closeBudget();notice('');render();});q('#money-search').addEventListener('input',render);q('#money-reload').addEventListener('click',load);
+  qa('[data-page]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.page==='add')resetExpense();if(b.dataset.page==='history')q('#history-category').value='';notice('');page(b.dataset.page);if(b.dataset.page==='history')render();}));
+  q('#money-month').addEventListener('change',()=>{closeBudget();notice('');render();});q('#money-search').addEventListener('input',render);q('#history-category').addEventListener('change',render);q('#month-prev').addEventListener('click',()=>monthShift(-1));q('#month-next').addEventListener('click',()=>monthShift(1));q('#money-reload').addEventListener('click',load);
+  qa('[data-report]').forEach(b=>b.addEventListener('click',()=>{reportRange=b.dataset.report;qa('[data-report]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderReports();}));
   q('#money-form').addEventListener('submit',e=>{e.preventDefault();q('#money-date').max=today();if(!q('#money-form').reportValidity())return;let amount;try{amount=inputAmount(q('#money-amount'));}catch(err){notice(err.message,true);q('#money-amount').focus();return;}
     const month=q('#money-date').value.slice(0,7);mutate('saveExpense',{id:expenseId,date:q('#money-date').value,amount,categoryId:q('#money-category').value,note:q('#money-note').value,isEdit:!!editExpense,expectedUpdatedAt:editExpense?.updatedAt||''},()=>{updateMonths(month);render();resetExpense();page('overview');notice('บันทึกรายจ่ายแล้ว');});});
   q('#money-delete').addEventListener('click',()=>{q('#money-delete-confirm').hidden=false;});q('#money-delete-no').addEventListener('click',()=>{q('#money-delete-confirm').hidden=true;});q('#money-delete-yes').addEventListener('click',()=>{if(!editExpense)return;mutate('deleteExpense',{id:editExpense.id,expectedUpdatedAt:editExpense.updatedAt},()=>{resetExpense();page('history');notice('ลบรายการแล้ว');});});
@@ -455,11 +612,11 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
       remove.append(iconNode('trash-2'));remove.type='button';remove.setAttribute('aria-label','ลบหมวด '+c.name);remove.title='ลบ';remove.addEventListener('click',()=>openCategoryDelete(c));
       const count=state.expenses.filter(e=>e.categoryId===c.id).length;
       details.append(element('div','',c.name),element('div','muted',count.toLocaleString('en-US')+' รายการ'));
-      const tile=element('div','icon');tile.append(iconNode(categoryIcon(c.id)));
+      const tile=iconTile(c.id);
       row.append(tile,details,edit,remove);return row;
     }));
   }
-  q('#money-category').addEventListener('change',updateExpenseCategoryPreview);
+  q('#money-category').addEventListener('change',()=>{updateExpenseCategoryPreview();renderQuickSelect();});
   q('#money-category-name').addEventListener('input',()=>{
     if(!editCategory&&!iconChosenManually)chooseIcon(inferIcon(q('#money-category-name').value),false);
   });

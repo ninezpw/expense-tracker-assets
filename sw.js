@@ -1,5 +1,5 @@
 // Cache only the public app shell. Financial data and API responses are never cached.
-const CACHE='et-wallet-pwa-v2-1';
+const CACHE='et-wallet-pwa-v3-expense-only';
 const SHELL=['./','./index.html','./manifest.webmanifest','./favicon-512.png','./apple-touch-icon.png','./icon-192.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

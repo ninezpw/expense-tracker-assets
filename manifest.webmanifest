@@ -1,13 +1,13 @@
 {
-  "id": "/expense-tracker-assets/",
+  "id": "./",
   "name": "Expense Tracker",
   "short_name": "Expense Tracker",
-  "description": "Private expense tracker backed by Google Sheets",
+  "description": "บันทึกรายจ่าย จัดการงบประมาณ และสรุปค่าใช้จ่าย — ไม่มีรายรับ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f6fa",
-  "theme_color": "#203c66",
+  "background_color": "#f4f8ff",
+  "theme_color": "#8acdf9",
   "icons": [
     {
       "src": "./icon-192.png",
