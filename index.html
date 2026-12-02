@@ -396,17 +396,38 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
 #money-app[data-season]:not([data-season="off"]) nav .nav-add[aria-pressed=true]{background:var(--nav);color:var(--onnav)}
 @media(max-width:750px){#money-app[data-season]:not([data-season="off"]) nav .nav-add,#money-app[data-season]:not([data-season="off"]) nav .nav-add[aria-pressed=true]{background:transparent;color:var(--nav)}#money-app[data-season]:not([data-season="off"]) nav .nav-add .glyph,#money-app[data-season]:not([data-season="off"]) nav .nav-add[aria-pressed=true] .glyph{background:var(--nav);color:var(--onnav)}}
 #money-app[data-season]:not([data-season="off"]) .recent-panel .row .amount{color:var(--red)}
-#money-app #season-settings{box-sizing:border-box;width:min(92vw,440px);max-height:85dvh;overflow:auto;padding:22px;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink);box-shadow:none}
+/* v3.5.1 — compact, accessible settings sheet */
+#money-app #season-settings{box-sizing:border-box;width:min(calc(100vw - 32px),400px);max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;overscroll-behavior:contain;padding:20px;border:1px solid var(--line);border-radius:24px;background:var(--panel);color:var(--ink);box-shadow:none;margin:auto;scrollbar-width:thin}
 #money-app #season-settings::backdrop{background:#15203070}
-#money-app .season-dialog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-#money-app .season-dialog-head h2{font-size:20px}
-#money-app .season-choice{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:11px 10px;border:1px solid var(--line);border-radius:12px;color:var(--ink);cursor:pointer}
-#money-app .season-choice:has(input:checked){border-color:var(--nav);background:var(--soft)}
-#money-app .season-choice input{width:18px;height:18px;min-height:0;flex:none;margin:0;accent-color:var(--nav)}
-#money-app .season-choice strong{display:block;font-size:14px;font-weight:600}
-#money-app .season-choice small{display:block;color:var(--sub);font-size:11px}
-#money-app #season-connect{width:100%;margin-top:13px;justify-content:space-between;background:var(--entry);border:1px solid var(--line)}
-#money-app #season-current{margin:0 0 13px}
+#money-app:has(#season-settings[open]){overscroll-behavior:none}
+#money-app .season-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+#money-app .season-dialog-head h2{font-size:22px;font-weight:700;line-height:1.3}
+#money-app #season-close{width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px;aspect-ratio:1;padding:0;background:transparent;color:var(--sub);border:0;border-radius:50%;display:grid;place-items:center}
+#money-app #season-close .close-disc{width:32px;height:32px;display:grid;place-items:center;background:var(--entry);border-radius:50%}
+#money-app #season-close .glyph{width:18px;height:18px;stroke-width:2}
+#money-app .season-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+#money-app .season-section-head h3{font-size:15px;font-weight:600}
+#money-app #season-current{margin:0;text-align:right;font-size:12px;color:var(--nav);font-weight:500}
+#money-app .season-list{border-radius:15px;background:var(--entry);padding:2px 11px}
+#money-app .season-choice{position:relative;display:flex;align-items:center;gap:11px;min-height:60px;margin:0;padding:9px 2px;border:0;border-radius:0;color:var(--ink);cursor:pointer;background:transparent}
+#money-app .season-choice+.season-choice{border-top:1px solid var(--line)}
+#money-app .season-choice input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;margin:0;padding:0;pointer-events:none;clip-path:inset(50%)}
+#money-app .season-choice:focus-within:has(input:focus-visible){outline:2px solid var(--nav);outline-offset:2px;border-radius:8px}
+#money-app .season-choice .season-tile{width:36px;height:36px;flex:0 0 36px;border-radius:11px;display:grid;place-items:center;background:light-dark(var(--tile),color-mix(in srgb,var(--tile-ink) 26%,var(--panel)));color:light-dark(var(--tile-ink),var(--tile))}
+#money-app .season-choice .season-tile .glyph{width:21px;height:21px;stroke-width:1.8}
+#money-app .season-choice .season-copy{flex:1;min-width:0;display:block}
+#money-app .season-choice strong{display:block;font-size:14px;line-height:1.4;font-weight:600}
+#money-app .season-choice small{display:block;color:var(--sub);font-size:12px;line-height:1.4;margin-top:2px}
+#money-app .season-choice .season-check{visibility:hidden;width:20px;height:20px;flex:0 0 20px;display:grid;place-items:center;color:var(--nav)}
+#money-app .season-choice .season-check .glyph{width:20px;height:20px;stroke-width:2.2}
+#money-app .season-choice input:checked~.season-check{visibility:visible}
+#money-app .season-choice input:checked~.season-copy strong{color:var(--nav)}
+#money-app .season-help{font-size:11px;line-height:1.5;color:var(--sub);margin:10px 2px 14px}
+#money-app #season-connect{width:100%;min-height:48px;margin:0;padding:8px 2px;border:0;border-top:1px solid var(--line);border-radius:0;justify-content:flex-start;background:transparent;color:var(--ink);gap:11px;text-align:left}
+#money-app #season-connect .connection-tile{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:var(--entry);color:var(--sub)}
+#money-app #season-connect .connection-label{flex:1;font-size:14px;font-weight:500}
+#money-app #season-connect .connection-arrow{color:var(--sub);width:17px;height:17px}
+@media(max-width:360px){#money-app #season-settings{padding:16px}#money-app .season-choice{min-height:56px;gap:9px}#money-app .season-list{padding-inline:9px}}
 :root[data-season]:not([data-season="off"]) #pwa-setup{background:var(--paper);color:var(--ink)}
 :root[data-season]:not([data-season="off"]) #pwa-setup .setup-card{background:var(--panel);box-shadow:none}
 :root[data-season]:not([data-season="off"]) #pwa-setup .setup-sub,:root[data-season]:not([data-season="off"]) #pwa-setup .setup-note{color:var(--sub)}
@@ -503,7 +524,14 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
     <button type="button" data-theme="system" aria-label="ตามอุปกรณ์" title="ตามอุปกรณ์" aria-pressed="true"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-monitor"></use></svg></button>
   </div><button type="button" id="pwa-settings-open" aria-label="ตั้งค่า" title="ตั้งค่า"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><polygon points="8.939,4.609 10.010,4.251 10.030,2.094 13.970,2.094 13.990,4.251 15.061,4.609 16.072,5.114 17.611,3.602 20.398,6.389 18.886,7.928 19.391,8.939 19.749,10.010 21.906,10.030 21.906,13.970 19.749,13.990 19.391,15.061 18.886,16.072 20.398,17.611 17.611,20.398 16.072,18.886 15.061,19.391 13.990,19.749 13.970,21.906 10.030,21.906 10.010,19.749 8.939,19.391 7.928,18.886 6.389,20.398 3.602,17.611 5.114,16.072 4.609,15.061 4.251,13.990 2.094,13.970 2.094,10.030 4.251,10.010 4.609,8.939 5.114,7.928 3.602,6.389 6.389,3.602 7.928,5.114"/><circle cx="12" cy="12" r="3.5"/></svg></button><span id="money-theme-status" class="sr-only" role="status" aria-live="polite"></span>
 </header>
-<dialog id="season-settings" aria-labelledby="season-settings-title"><div class="season-dialog-head"><h2 id="season-settings-title">ตั้งค่า</h2><button type="button" id="season-close" class="plain">ปิด</button></div><h3>ธีมเทศกาล</h3><p class="muted" id="season-current"></p><div role="radiogroup" aria-label="ธีมเทศกาล"><label class="season-choice"><input type="radio" name="season" value="off"><span><strong>ธีมปกติ</strong><small>ไม่เปลี่ยนตามเทศกาล</small></span></label><label class="season-choice"><input type="radio" name="season" value="auto"><span><strong>ตามเทศกาลอัตโนมัติ</strong><small>เปลี่ยนตามวันที่จริง</small></span></label><label class="season-choice"><input type="radio" name="season" value="halloween"><span><strong>Halloween</strong><small>20–31 ตุลาคม</small></span></label><label class="season-choice"><input type="radio" name="season" value="christmas"><span><strong>Christmas</strong><small>1–31 ธันวาคม</small></span></label><label class="season-choice"><input type="radio" name="season" value="valentine"><span><strong>Valentine</strong><small>1–14 กุมภาพันธ์</small></span></label></div><p class="muted">ใช้ร่วมกับโหมดสว่าง มืด และตามอุปกรณ์ได้</p><button id="season-connect" type="button">ตั้งค่าการเชื่อมต่อ <span aria-hidden="true">›</span></button></dialog>
+<dialog id="season-settings" aria-labelledby="season-settings-title"><div class="season-dialog-head"><h2 id="season-settings-title">ตั้งค่า</h2><button type="button" id="season-close" aria-label="ปิดหน้าตั้งค่า" title="ปิด" autofocus><span class="close-disc"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></span></button></div>
+<div class="season-section-head"><h3 id="season-group-title">ธีมเทศกาล</h3><p id="season-current" aria-live="polite"></p></div>
+<div class="season-list" role="radiogroup" aria-labelledby="season-group-title"><label class="season-choice" style="--tile:#E4EDF8;--tile-ink:#547DAA"><input type="radio" name="season" value="off"><span class="season-tile" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span class="season-copy"><strong>ธีมปกติ</strong><small>ไม่เปลี่ยนตามเทศกาล</small></span><span class="season-check" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></label>
+<label class="season-choice" style="--tile:#DFEEE4;--tile-ink:#48795E"><input type="radio" name="season" value="auto"><span class="season-tile" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h2m-8 3h2"/></svg></span><span class="season-copy"><strong>อัตโนมัติ</strong><small>เปลี่ยนตามเทศกาล</small></span><span class="season-check" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></label>
+<label class="season-choice" style="--tile:#F8E8D6;--tile-ink:#A46129"><input type="radio" name="season" value="halloween"><span class="season-tile" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-5-5-10-.2-10 6 0 5 4 8 10 8s10-3 10-8c0-6.2-5-11-10-6zM12 7V3l3-1M7 12l1.5-2 1.5 2H7zm7 0 1.5-2 1.5 2h-3zM7 16q5 5 10 0"/></svg></span><span class="season-copy"><strong>Halloween</strong><small>20–31 ต.ค.</small></span><span class="season-check" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></label>
+<label class="season-choice" style="--tile:#DDEEE4;--tile-ink:#427657"><input type="radio" name="season" value="christmas"><span class="season-tile" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 5 10h4l-5 6h5l-4 4h14l-4-4h5l-5-6h4zM12 20v2"/></svg></span><span class="season-copy"><strong>Christmas</strong><small>1–31 ธ.ค.</small></span><span class="season-check" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></label>
+<label class="season-choice" style="--tile:#F8DFE9;--tile-ink:#AC557A"><input type="radio" name="season" value="valentine"><span class="season-tile" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 5.6a5.3 5.3 0 0 0-7.5 0L12 6.9l-1.3-1.3a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-7.9a5.3 5.3 0 0 0 0-7.5z"/></svg></span><span class="season-copy"><strong>Valentine</strong><small>1–14 ก.พ.</small></span><span class="season-check" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></label></div>
+<p class="season-help">รองรับโหมดสว่าง มืด และตามอุปกรณ์</p><button id="season-connect" type="button"><span class="connection-tile"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7m2.4 4.5a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.7 5.7l1.7-1.7"/></svg></span><span class="connection-label">การเชื่อมต่อ</span><svg class="glyph connection-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></dialog>
 <div class="layout">
 <nav aria-label="เมนูหลัก">
   <button type="button" data-page="overview" aria-pressed="true"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-house"></use></svg><span>หน้าหลัก</span></button>
@@ -658,9 +686,15 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
     }catch(err){pwaSetupError.textContent=err.message||String(err);}
   });
   document.getElementById('pwa-setup-cancel').addEventListener('click',()=>showPwaSetup(false));
-  q('#pwa-settings-open').addEventListener('click',()=>q('#season-settings').showModal());
-  q('#season-close').addEventListener('click',()=>q('#season-settings').close());
-  q('#season-connect').addEventListener('click',()=>{q('#season-settings').close();showPwaSetup(true);});
+  const seasonDialog=q('#season-settings');
+  let backdropPress=false, previousOverflow='';
+  const outsideSeasonDialog=e=>{const r=seasonDialog.getBoundingClientRect();return e.target===seasonDialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);};
+  q('#pwa-settings-open').addEventListener('click',()=>{if(seasonDialog.open)return;previousOverflow=document.body.style.overflow;seasonDialog.showModal();document.body.style.overflow='hidden';});
+  q('#season-close').addEventListener('click',()=>seasonDialog.close());
+  seasonDialog.addEventListener('pointerdown',e=>{backdropPress=outsideSeasonDialog(e);});
+  seasonDialog.addEventListener('click',e=>{if(backdropPress&&outsideSeasonDialog(e))seasonDialog.close();backdropPress=false;});
+  seasonDialog.addEventListener('close',()=>{document.body.style.overflow=previousOverflow;backdropPress=false;});
+  q('#season-connect').addEventListener('click',()=>{seasonDialog.close();showPwaSetup(true);});
   async function pwaRequest(worker,key,method,input){
     let res;
     try{res=await fetch(worker+'/api',{method:'POST',mode:'cors',cache:'no-store',
@@ -920,7 +954,7 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
   let seasonMode='auto',activeSeason='off';try{seasonMode=localStorage.getItem(SEASON_KEY)||'auto';}catch(_){}
   function calendarSeason(date=today()){const m=date.slice(5,7),d=Number(date.slice(8,10));return m==='10'&&d>=20?'halloween':m==='12'?'christmas':m==='02'&&d<=14?'valentine':'off';}
   function seasonalColor(color){if(activeSeason==='off')return color;const i=SEASON_BASE.indexOf(color);if(i>=0)return SEASON_PALETTES[activeSeason][i];const target={halloween:[246,224,211],christmas:[224,239,228],valentine:[247,226,239]}[activeSeason];return '#'+[1,3,5].map((n,j)=>Math.round(parseInt(color.slice(n,n+2),16)*.62+target[j]*.38).toString(16).padStart(2,'0')).join('');}
-  function setSeason(next,force=false){seasonMode=['off','auto','halloween','christmas','valentine'].includes(next)?next:'auto';const resolved=seasonMode==='auto'?calendarSeason():seasonMode;const changed=activeSeason!==resolved;activeSeason=resolved;root.dataset.season=resolved;document.documentElement.dataset.season=resolved;q('#season-name').textContent=SEASON_NAMES[resolved];q('#season-current').textContent='กำลังใช้: '+SEASON_NAMES[resolved];qa('input[name="season"]').forEach(el=>el.checked=el.value===seasonMode);try{localStorage.setItem(SEASON_KEY,seasonMode);}catch(_){}updateThemeMeta();if(changed||force){renderIconPicker();updateExpenseCategoryPreview();renderQuickSelect();if(loaded)render();}}
+  function setSeason(next,force=false){seasonMode=['off','auto','halloween','christmas','valentine'].includes(next)?next:'auto';const resolved=seasonMode==='auto'?calendarSeason():seasonMode;const changed=activeSeason!==resolved;activeSeason=resolved;root.dataset.season=resolved;document.documentElement.dataset.season=resolved;q('#season-name').textContent=SEASON_NAMES[resolved];q('#season-current').textContent=SEASON_NAMES[resolved];qa('input[name="season"]').forEach(el=>el.checked=el.value===seasonMode);try{localStorage.setItem(SEASON_KEY,seasonMode);}catch(_){}updateThemeMeta();if(changed||force){renderIconPicker();updateExpenseCategoryPreview();renderQuickSelect();if(loaded)render();}}
   function updateThemeMeta(){const bg=getComputedStyle(root).getPropertyValue('--paper').trim();const dark=document.documentElement.dataset.etTheme==='dark';const colors={off:['#f4f8ff','#101c2d'],halloween:['#FFF8F0','#211C2C'],christmas:['#F3F9F5','#172A25'],valentine:['#FFF5F8','#2C202D']};document.querySelector('meta[name="theme-color"]').content=colors[activeSeason][dark?1:0];}
   qa('input[name="season"]').forEach(el=>el.addEventListener('change',()=>setSeason(el.value)));
   const deviceTheme=window.matchMedia('(prefers-color-scheme: dark)');let mode='system';try{mode=localStorage.getItem('expense-tracker-theme')||'system';}catch(_){}
