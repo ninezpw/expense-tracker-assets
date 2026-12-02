@@ -280,6 +280,17 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
 :root[data-et-theme="dark"] #pwa-setup .setup-sub,:root[data-et-theme="dark"] #pwa-setup .setup-note{color:#a8bbd4}
 :root[data-et-theme="dark"] #pwa-setup input{background:#16253a;border-color:#30435d;color:#edf4ff}
 
+
+/* v3.3: shared category colors, no gradient shading on symbols. */
+#money-app .category-colored{color:var(--category-color);background:color-mix(in srgb,var(--category-color) 15%,var(--panel));--icon-cutout:var(--panel)}
+#money-app .category-colored .glyph{stroke-width:2.15;width:25px;height:25px}
+#money-app .icon-option .category-colored{width:39px;height:39px;display:grid;place-items:center;border-radius:12px}
+#money-app .icon-option .category-colored .glyph{width:23px;height:23px}
+#money-app #pwa-settings-open .glyph{stroke-width:2.1;width:24px;height:24px;color:var(--ink)}
+#money-app .ring-wrap{display:flex;flex-direction:column;align-items:center;flex:none;gap:5px}
+#money-app .ring-key{font-size:10px;color:#e3f0ff;white-space:nowrap;line-height:1.25}
+#money-app .budget-donut{transition:none}
+#money-app .summary-budget-sub{font-size:13px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -314,16 +325,16 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
 <symbol id="et-icon-list" viewBox="0 0 24 24"><path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/></symbol>
 <symbol id="et-icon-circle-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></symbol>
 <symbol id="et-icon-tags" viewBox="0 0 24 24"><path d="M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1zM2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193"/><circle cx="10.5" cy="6.5" r=".5" fill="currentColor"/></symbol>
-<symbol id="et-icon-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+<symbol id="et-icon-tag" viewBox="0 0 24 24"><path d="M3 4h8l10 10-7 7L3 10Z"/><circle cx="7.5" cy="8" r="1.3" fill="currentColor" stroke="none"/></symbol>
 <symbol id="et-icon-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"/></symbol>
-<symbol id="et-icon-utensils" viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M20 21V3c-3 1.5-4.5 4.5-4.5 8.5V15H20"/></symbol>
-<symbol id="et-icon-train-front" viewBox="0 0 24 24"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1m-7 12-1-1m7 1 1-1M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5ZM8 19l-2 3m10-3 2 3"/></symbol>
-<symbol id="et-icon-house" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5 9v11h14V9M10 20v-7h4v7"/></symbol>
-<symbol id="et-icon-shopping-bag" viewBox="0 0 24 24"><path d="M5.5 8h13L20 21H4L5.5 8ZM9 9V7a3 3 0 0 1 6 0v2"/></symbol>
-<symbol id="et-icon-heart-pulse" viewBox="0 0 24 24"><path d="M20.6 12.5 12 21l-8.6-8.5A5.5 5.5 0 0 1 12 5.6a5.5 5.5 0 0 1 8.6 6.9ZM4 13h4l1.5-3 3.1 6 2-3H20"/></symbol>
+<symbol id="et-icon-utensils" viewBox="0 0 24 24"><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18" stroke-width="2.8"/><ellipse cx="17" cy="7" rx="3.3" ry="4.7" fill="currentColor" stroke="none"/><path d="M17 11v10" stroke-width="2.8"/></symbol>
+<symbol id="et-icon-train-front" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 11h14v3a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4Z" fill="currentColor" stroke="none"/><path d="m9 18-3 3m9-3 3 3M12 3v8"/><circle cx="9" cy="14.5" r="1" fill="var(--icon-cutout,#fff)" stroke="none"/><circle cx="15" cy="14.5" r="1" fill="var(--icon-cutout,#fff)" stroke="none"/></symbol>
+<symbol id="et-icon-house" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9"/><path d="M10 20v-7h4v7" fill="currentColor" stroke-linejoin="round"/></symbol>
+<symbol id="et-icon-shopping-bag" viewBox="0 0 24 24"><rect x="4.5" y="7.5" width="15" height="13" rx="2.5"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/><path d="M8.5 14a3.5 3.5 0 0 0 7 0"/></symbol>
+<symbol id="et-icon-heart-pulse" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M9 7V4h6v3"/><path d="M12 11v6m-3-3h6" stroke-width="3"/></symbol>
 <symbol id="et-icon-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
 <symbol id="et-icon-coffee" viewBox="0 0 24 24"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Zm13 1h2a3 3 0 0 1 0 6h-2M3 22h17M8 3v2m4-2v2"/></symbol>
-<symbol id="et-icon-shopping-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.3 11.5h12.2L21 8H6M8.5 19h.01M18 19h.01"/><circle cx="8.5" cy="19" r="1"/><circle cx="18" cy="19" r="1"/></symbol>
+<symbol id="et-icon-shopping-cart" viewBox="0 0 24 24"><path d="M2.5 4H5l2.5 11.5H19L21 8H6"/><circle cx="9" cy="19.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="18" cy="19.5" r="1.5" fill="currentColor" stroke="none"/></symbol>
 <symbol id="et-icon-shirt" viewBox="0 0 24 24"><path d="M16 3h2l4 5-4 4-2-2v11H8V10l-2 2-4-4 4-5h2a4 4 0 0 0 8 0Z"/></symbol>
 <symbol id="et-icon-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.12 8.12 21 21M14 10l7-7M8.12 15.88 10 14"/></symbol>
 <symbol id="et-icon-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M12 9v12M3 9h18M12 9H9a3 3 0 1 1 3-3v3Zm0 0h3a3 3 0 1 0-3-3v3Z"/></symbol>
@@ -333,7 +344,7 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
 <symbol id="et-icon-droplets" viewBox="0 0 24 24"><path d="M12 2s-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13Z"/><path d="M9 16a3 3 0 0 0 3 3"/></symbol>
 <symbol id="et-icon-zap" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></symbol>
 <symbol id="et-icon-credit-card" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20M6 16h3"/></symbol>
-<symbol id="et-icon-car" viewBox="0 0 24 24"><path d="M5 11 7 6.5A2 2 0 0 1 8.8 5.3h6.4A2 2 0 0 1 17 6.5l2 4.5M5 11h14a2 2 0 0 1 2 2v4H3v-4a2 2 0 0 1 2-2ZM5 17v2a1 1 0 0 0 2 0v-2m10 0v2a1 1 0 0 0 2 0v-2M7 14h2m6 0h2"/></symbol>
+<symbol id="et-icon-car" viewBox="0 0 24 24"><path d="M5.5 10 7 5.5h10l1.5 4.5"/><path d="M5 10h14a2 2 0 0 1 2 2v5H3v-5a2 2 0 0 1 2-2Z" fill="currentColor"/><path d="M6 17v3m12-3v3" stroke-width="3"/><circle cx="7" cy="13.5" r="1.25" fill="var(--icon-cutout,#fff)" stroke="none"/><circle cx="17" cy="13.5" r="1.25" fill="var(--icon-cutout,#fff)" stroke="none"/></symbol>
 <symbol id="et-icon-fuel" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M3 21h14M6 7h8v6H6V7Zm10 4h2l3 3v4a2 2 0 0 1-4 0v-3"/></symbol>
 <symbol id="et-icon-plane" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM11 13 22 2"/></symbol>
 <symbol id="et-icon-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="17" rx="3"/><path d="M4 11h16M8 16h.01M16 16h.01M7 20v2m10-2v2"/></symbol>
@@ -341,20 +352,20 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
 <symbol id="et-icon-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
 <symbol id="et-icon-luggage" viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="14" rx="2"/><path d="M9 7V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v3M9 12v5m6-5v5M8 21v1m8-1v1"/></symbol>
 <symbol id="et-icon-pill" viewBox="0 0 24 24"><path d="M10.5 21a6 6 0 0 1-8.5-8.5l10.5-10.5a6 6 0 0 1 8.5 8.5zM8 8l8 8"/></symbol>
-<symbol id="et-icon-dumbbell" viewBox="0 0 24 24"><path d="M3 9v6M7 7v10M7 12h10M17 7v10M21 9v6"/></symbol>
+<symbol id="et-icon-dumbbell" viewBox="0 0 24 24"><rect x="3" y="7" width="4" height="10" rx="1.5" fill="currentColor"/><rect x="17" y="7" width="4" height="10" rx="1.5" fill="currentColor"/><path d="M7 12h10M1.5 10v4m21-4v4"/></symbol>
 <symbol id="et-icon-graduation-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 3v5c3.8 2.6 8.2 2.6 12 0v-5M22 9v6"/></symbol>
 <symbol id="et-icon-book-open" viewBox="0 0 24 24"><path d="M12 7c-3-2-6-3-10-3v15c4 0 7 1 10 3 3-2 6-3 10-3V4c-4 0-7 1-10 3Zm0 0v15"/></symbol>
 <symbol id="et-icon-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 13c6 4 14 4 20 0M10 14h4"/></symbol>
 <symbol id="et-icon-paw-print" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5" ry="4"/><ellipse cx="5.5" cy="9" rx="1.5" ry="2"/><ellipse cx="10" cy="6" rx="1.5" ry="2"/><ellipse cx="15" cy="6" rx="1.5" ry="2"/><ellipse cx="19" cy="9" rx="1.5" ry="2"/></symbol>
 <symbol id="et-icon-baby" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 11h.01M15 11h.01M9 15c1.5 2 4.5 2 6 0M12 3c3 0 3-3 1-3"/></symbol>
-<symbol id="et-icon-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4l3 5m2-5 3 5m-6 3 5 3-5 3v-6Z"/></symbol>
+<symbol id="et-icon-film" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="m3 8-1-4 17-3 1 4-17 3m4-5 3 4m4-5 3 4"/><path d="m10 12 5 2.5-5 2.5Z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="et-icon-gamepad-2" viewBox="0 0 24 24"><path d="M6 11h4M8 9v4m7-2h.01M18 9h.01M7 5h10a5 5 0 0 1 4.7 3.2l1 5a4 4 0 0 1-6.2 4L14 15h-4l-2.5 2.2a4 4 0 0 1-6.2-4l1-5A5 5 0 0 1 7 5Z"/></symbol>
 <symbol id="et-icon-music-2" viewBox="0 0 24 24"><path d="M9 18V5l12-3v13M9 7l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="15" rx="3" ry="2"/></symbol>
 <symbol id="et-icon-camera" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="2"/><path d="m7 6 2-3h6l2 3"/><circle cx="12" cy="13" r="4"/></symbol>
 <symbol id="et-icon-flower-2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M12 10C9 5 8 2 12 2s3 4 2 8M14 12c5-3 8-3 8 0s-4 3-8 2M12 14c3 5 3 8 0 8s-3-4-2-8M10 12c-5 3-8 3-8 0s4-3 8-2"/></symbol>
 <symbol id="et-icon-piggy-bank" viewBox="0 0 24 24"><path d="M19 8h2v5h-2a7 7 0 0 1-4 6v2h-3v-2H9v2H6v-3a7 7 0 0 1-3-6V9h3a7 7 0 0 1 11-4l2-1zM15 9h.01M7 7l-1-3"/></symbol>
 <symbol id="et-icon-banknote" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 9a3 3 0 0 0 3-3m8 12a3 3 0 0 1 3-3"/></symbol>
-<symbol id="et-icon-ellipsis" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+<symbol id="et-icon-ellipsis" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.8" fill="currentColor" stroke="none"/></symbol>
 <symbol id="et-icon-trash-2" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M5 6l1 16h12l1-16M10 11v6m4-6v6"/></symbol>
 <symbol id="et-icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
 <symbol id="et-icon-chart-bars" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></symbol>
@@ -368,7 +379,7 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
     <button type="button" data-theme="light" aria-label="โหมดสว่าง" title="โหมดสว่าง" aria-pressed="false"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-sun"></use></svg></button>
     <button type="button" data-theme="dark" aria-label="โหมดมืด" title="โหมดมืด" aria-pressed="false"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-moon"></use></svg></button>
     <button type="button" data-theme="system" aria-label="ตามอุปกรณ์" title="ตามอุปกรณ์" aria-pressed="true"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-monitor"></use></svg></button>
-  </div><button type="button" id="pwa-settings-open" aria-label="ตั้งค่าการเชื่อมต่อ" title="ตั้งค่าการเชื่อมต่อ"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 1.7-.06-.06a1.7 1.7 0 0 0-1.88-.34l-.2.08V21h-2.4v-.68a1.7 1.7 0 0 0-1.54-.93 1.7 1.7 0 0 0-1.54.93V21h-2.4v-2.68l-.2-.08a1.7 1.7 0 0 0-1.88.34l-.06.06-1.7-1.7.06-.06A1.7 1.7 0 0 0 4.6 15l-.08-.2H2v-2.4h2.52l.08-.2A1.7 1.7 0 0 0 4.26 10.3l-.06-.06 1.7-1.7.06.06A1.7 1.7 0 0 0 7.84 9l.2-.08V6.5h2.4v.68A1.7 1.7 0 0 0 12 8.1a1.7 1.7 0 0 0 1.54-.92V6.5h2.4v2.42l.2.08a1.7 1.7 0 0 0 1.88-.34l.06-.06 1.7 1.7-.06.06a1.7 1.7 0 0 0-.34 1.88l.08.2H22v2.4h-2.52z" transform="translate(0 -1) scale(1)"/></svg></button><span id="money-theme-status" class="sr-only" role="status" aria-live="polite"></span>
+  </div><button type="button" id="pwa-settings-open" aria-label="ตั้งค่าการเชื่อมต่อ" title="ตั้งค่าการเชื่อมต่อ"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><polygon points="8.939,4.609 10.337,4.175 10.194,1.758 13.806,1.758 13.663,4.175 15.061,4.609 15.061,4.609 16.357,5.291 17.965,3.481 20.519,6.035 18.709,7.643 19.391,8.939 19.391,8.939 19.825,10.337 22.242,10.194 22.242,13.806 19.825,13.663 19.391,15.061 19.391,15.061 18.709,16.357 20.519,17.965 17.965,20.519 16.357,18.709 15.061,19.391 15.061,19.391 13.663,19.825 13.806,22.242 10.194,22.242 10.337,19.825 8.939,19.391 8.939,19.391 7.643,18.709 6.035,20.519 3.481,17.965 5.291,16.357 4.609,15.061 4.609,15.061 4.175,13.663 1.758,13.806 1.758,10.194 4.175,10.337 4.609,8.939 4.609,8.939 5.291,7.643 3.481,6.035 6.035,3.481 7.643,5.291 8.939,4.609"/><circle cx="12" cy="12" r="3.5"/></svg></button><span id="money-theme-status" class="sr-only" role="status" aria-live="polite"></span>
 </header>
 <div class="layout">
 <nav aria-label="เมนูหลัก">
@@ -384,8 +395,8 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
 <div id="money-feedback" class="feedback" role="status" aria-live="polite"></div>
 <div id="money-warning" class="warning" role="status" hidden></div>
 <section id="money-overview">
-  <div class="summary"><div class="budget-top"><small>ยอดรายจ่ายประจำเดือน</small><div class="summary-actions"><button id="money-reload" type="button" class="summary-refresh" aria-label="รีเฟรชข้อมูล" title="รีเฟรชข้อมูล"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-refresh-cw"></use></svg></button><button id="money-budget-edit" type="button" aria-expanded="false" aria-controls="money-budget-form">แก้ไขงบ</button></div></div>
-    <div class="summary-hero"><div class="summary-primary"><div class="big" id="money-total">—</div><div class="summary-budget-sub" id="money-budget-sub">จากงบประมาณรายเดือน —</div><small id="money-count"></small></div><div class="budget-donut" id="money-budget-donut" role="img" aria-label="ความคืบหน้าการใช้งบประมาณ"><div class="budget-donut-inner"><strong id="money-donut-pct">—</strong><span>ของงบ</span></div></div></div>
+  <div class="summary"><div class="budget-top"><small>รายจ่ายเดือนนี้</small><div class="summary-actions"><button id="money-reload" type="button" class="summary-refresh" aria-label="รีเฟรชข้อมูล" title="รีเฟรชข้อมูล"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-refresh-cw"></use></svg></button><button id="money-budget-edit" type="button" aria-expanded="false" aria-controls="money-budget-form">แก้ไขงบ</button></div></div>
+    <div class="summary-hero"><div class="summary-primary"><div class="big" id="money-total">—</div><div class="summary-budget-sub" id="money-budget-sub">จากงบ —</div><small id="money-count"></small></div><div class="ring-wrap"><div class="budget-donut" id="money-budget-donut" role="img" aria-label="สัดส่วนรายจ่ายตามหมวดหมู่และเปอร์เซ็นต์การใช้งบ"><div class="budget-donut-inner"><strong id="money-donut-pct">—</strong><span>ของงบ</span></div></div><span class="ring-key">สีตามหมวด</span></div></div>
     <div id="money-budget-summary" aria-live="polite"><div class="split"><div><small>งบประมาณ</small><div class="sum-value" id="money-budget-value">—</div></div><div><small id="money-remaining-label">งบคงเหลือ</small><div class="sum-value" id="money-remaining">—</div></div></div>
     <div id="money-budget-meter" class="budget-track" role="progressbar" aria-label="รายจ่ายเทียบกับงบ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="money-budget-fill" class="budget-fill"></div></div>
     <div class="budget-caption"><span id="money-budget-percent"></span><span class="budget-state" id="money-budget-state"></span></div></div>
@@ -394,7 +405,7 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
     <label>งบประมาณ (บาท)<input id="money-budget-input" class="comma-input" type="text" inputmode="decimal" autocomplete="off" maxlength="16" required placeholder="เช่น 12,000"></label>
     <div class="muted" style="margin-top:8px">ใช้สำหรับเดือนที่เลือก</div><div class="budget-actions"><button type="submit" class="primary">บันทึกงบประมาณ</button><button type="button" id="money-budget-cancel">ยกเลิก</button></div>
   </form>
-  <section class="panel quick-section" aria-label="สี่หมวดหมู่ที่ใช้จ่ายสูงสุด"><div class="panel-head"><h3>หมวดหมู่ที่ใช้จ่ายสูงสุด</h3><button type="button" class="plain" data-page="reports">ดูทั้งหมด</button></div><div id="money-quick-cats" class="quick-cats"></div></section>
+  <section class="panel quick-section" aria-label="สี่หมวดที่ใช้จ่ายสูงสุด"><div class="panel-head"><h3>หมวดที่ใช้จ่ายสูงสุด</h3><button type="button" class="plain" data-page="reports">ดูทั้งหมด</button></div><div id="money-quick-cats" class="quick-cats"></div></section>
   <div class="panel recent-panel"><div class="panel-head"><h3>รายการล่าสุด</h3><button class="plain" type="button" data-page="history">ดูทั้งหมด</button></div><div id="money-recent"></div></div>
   <div class="bottom-add"><button class="primary" type="button" data-page="add"><svg class="glyph" viewBox="0 0 24 24"><use href="#et-icon-plus"></use></svg>บันทึกรายจ่าย</button></div>
 </section>
@@ -446,7 +457,14 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
   let editExpense=null,expenseId=uuid(),editCategory=null,categoryId=uuid(),budgetVersion='';
   let selectedIcon='tag',iconChosenManually=false,deleteCategoryRef=null,deleteCategoryCount=0;
   let reportRange='month';
-  const REPORT_PALETTE=['#fa7a82','#3287ed','#f9c64e','#ab72df','#52cfa1','#8fabc8','#ed9e63','#6cbdff'];
+  const CATEGORY_COLORS={
+    'utensils':'#E54850','coffee':'#A66B39','shopping-cart':'#8548C7','shopping-bag':'#8548C7','shirt':'#267BC8','scissors':'#C64C84','gift':'#C07A12','tag':'#74839F',
+    'house':'#C17B13','receipt':'#428DD2','smartphone':'#4973CF','wifi':'#377DBE','droplets':'#1292B4','zap':'#B98A13','credit-card':'#6A66C5','wallet':'#315FBB',
+    'train-front':'#1875DC','car':'#1875DC','fuel':'#268A9B','plane':'#387EC3','bus':'#2968B0','bike':'#1A9892','map-pin':'#CE5276','luggage':'#358BA9',
+    'heart-pulse':'#129568','pill':'#E16E86','dumbbell':'#30A653','graduation-cap':'#CE4778','book-open':'#1D9B83','briefcase':'#9B6942','paw-print':'#7854C5','baby':'#E4779F',
+    'film':'#7549C1','gamepad-2':'#6652C3','music-2':'#A34DC1','camera':'#4E85A5','flower-2':'#3E9B54','piggy-bank':'#D46D9A','banknote':'#21966D','ellipsis':'#74839F'};
+  const EXTRA_COLORS=['#D16625','#B64C8A','#1593A3','#6B65CE','#A18A31','#238A75','#C25345','#4C72A4','#8E6EBA','#AC7848','#528C3B','#A05470'];
+  let categoryColors=new Map();
   const ICON_GROUPS=[
     {name:'อาหารและการใช้ชีวิต',items:[['utensils','อาหาร'],['coffee','กาแฟ'],['shopping-cart','ของใช้'],['shopping-bag','ช้อปปิ้ง'],['shirt','เสื้อผ้า'],['scissors','เสริมสวย'],['gift','ของขวัญ'],['tag','ทั่วไป']]},
     {name:'บ้านและค่าใช้จ่ายประจำ',items:[['house','บ้าน'],['receipt','บิล'],['smartphone','มือถือ'],['wifi','อินเทอร์เน็ต'],['droplets','ค่าน้ำ'],['zap','ค่าไฟ'],['credit-card','บัตรเครดิต'],['wallet','กระเป๋าเงิน']]},
@@ -540,7 +558,7 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
     const extraWarnings=[];
     const expenses=data.expenses.filter(e=>{const ok=e&&validDate(e.date)&&Number.isFinite(e.amount)&&e.amount>0;if(!ok)extraWarnings.push('พบรายจ่ายที่มีวันที่หรือจำนวนเงินไม่ถูกต้อง');return ok;});
     const budgets=data.budgets.filter(b=>{const ok=b&&validMonth(b.month)&&Number.isFinite(b.amount)&&b.amount>0;if(!ok)extraWarnings.push('พบงบประมาณที่มีเดือนไม่ถูกต้อง');return ok;});
-    state={...data,expenses,budgets};
+    state={...data,expenses,budgets};rebuildCategoryColors();
     updateMonths();updateCategoryOptions();render();
     const warn=Array.isArray(data.warnings)?data.warnings:[];
     const count=Number(data.warningCount||0)+extraWarnings.length;
@@ -561,29 +579,31 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
     q('#money-month').value=validMonth(selected)&&months.has(selected)?selected:today().slice(0,7);
   }
   function catName(id){return state.categories.find(c=>c.id===id)?.name||'ไม่พบหมวดหมู่';}
-  function updateCategoryOptions(){const selected=q('#money-category').value;q('#money-category').replaceChildren(...state.categories.map(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;return o;}));if(state.categories.some(c=>c.id===selected))q('#money-category').value=selected;
-    q('#history-category').replaceChildren(element('option','', 'ทุกหมวดหมู่'),...state.categories.map(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;return o;}));
+  function updateCategoryOptions(){const selected=q('#money-category').value;q('#money-category').replaceChildren(...sortedCategories().map(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;return o;}));if(state.categories.some(c=>c.id===selected))q('#money-category').value=selected;
+    q('#history-category').replaceChildren(element('option','', 'ทุกหมวดหมู่'),...sortedCategories().map(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;return o;}));
     q('#history-category').firstElementChild.value='';updateExpenseCategoryPreview();renderQuickSelect();}
-  function updateExpenseCategoryPreview(){q('#money-category-preview').replaceChildren(iconNode(categoryIcon(q('#money-category').value)));}
+  function updateExpenseCategoryPreview(){const id=q('#money-category').value,tile=q('#money-category-preview');tile.classList.add('category-colored');applyIconColor(tile,categoryColor(id));tile.replaceChildren(iconNode(categoryIcon(id)));}
   function monthRows(){return state.expenses.filter(e=>e.date.slice(0,7)===q('#money-month').value).sort((a,b)=>b.date.localeCompare(a.date)||String(b.createdAt).localeCompare(String(a.createdAt)));}
   function sum(items){return items.reduce((s,e)=>s+Math.round(e.amount*100),0)/100;}
   function element(tag,cls,text){const e=document.createElement(tag);e.className=cls;if(text!==undefined)e.textContent=text;return e;}
   function iconNode(name){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),use=document.createElementNS('http://www.w3.org/2000/svg','use');svg.setAttribute('class','glyph');svg.setAttribute('aria-hidden','true');svg.setAttribute('viewBox','0 0 24 24');use.setAttribute('href','#et-icon-'+name);svg.append(use);return svg;}
   function categoryIcon(id){const cat=state.categories.find(c=>c.id===id);return cat&&ICON_NAMES.has(cat.icon)?cat.icon:inferIcon(cat?.name);}
-  function categoryTone(id){
-    const name=categoryIcon(id);
-    const groups=[
-      ['utensils','coffee','heart-pulse','pill','baby','scissors','flower-2'],
-      ['car','train-front','bus','bike','plane','map-pin','luggage','fuel','smartphone','wifi'],
-      ['shopping-bag','shopping-cart','film','gamepad-2','music-2','camera','gift'],
-      ['house','receipt','zap','droplets','credit-card','banknote','piggy-bank'],
-      ['dumbbell','graduation-cap','book-open','paw-print','briefcase'],
-      ['shirt','wallet','tag','ellipsis']
-    ];
-    return String(Math.max(0,groups.findIndex(items=>items.includes(name))));
+  function isOther(c){return /^(อื่นๆ?|other|others)$/i.test(String(c.name||'').normalize('NFC').replace(/\s+/g,''));}
+  function sortedCategories(){return [...state.categories].sort((a,b)=>Number(isOther(a))-Number(isOther(b)));}
+  function rebuildCategoryColors(){
+    categoryColors=new Map();const used=new Set();
+    const cats=[...state.categories].sort((a,b)=>Number(isOther(b))-Number(isOther(a))||String(a.id).localeCompare(String(b.id)));
+    const reserved=new Set(cats.map(c=>isOther(c)?'#74839F':CATEGORY_COLORS[categoryIcon(c.id)]||'#74839F'));
+    for(const c of cats){let color=isOther(c)?'#74839F':CATEGORY_COLORS[categoryIcon(c.id)]||'#74839F';
+      if(used.has(color)){color=EXTRA_COLORS.find(x=>!used.has(x)&&!reserved.has(x))||color;}
+      used.add(color);categoryColors.set(c.id,color);}
   }
-  function iconTile(id){const tile=element('div','icon');tile.dataset.tone=categoryTone(id);tile.append(iconNode(categoryIcon(id)));return tile;}
-  function renderQuickSelect(){const parent=q('#money-quick-select');const selected=q('#money-category').value;parent.replaceChildren(...state.categories.map(c=>{
+  function categoryColor(id){return categoryColors.get(id)||'#74839F';}
+  function applyIconColor(tile,color){tile.style.setProperty('--category-color',color);return tile;}
+  function iconTile(id){const tile=applyIconColor(element('div','icon category-colored'),categoryColor(id));tile.append(iconNode(categoryIcon(id)));return tile;}
+  function categoryTotals(rows){const sums=new Map();rows.forEach(e=>sums.set(e.categoryId,(sums.get(e.categoryId)||0)+Math.round(e.amount*100)));return [...sums].sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(String(b[0])));}
+  function categoryGradient(cats){const total=cats.reduce((n,c)=>n+c[1],0);if(!total)return null;let current=0;const stops=cats.map(([id,cents],i)=>{const next=i===cats.length-1?100:current+cents/total*100;const stop=categoryColor(id)+' '+current+'% '+next+'%';current=next;return stop;});return 'conic-gradient('+stops.join(',')+')';}
+  function renderQuickSelect(){const parent=q('#money-quick-select');const selected=q('#money-category').value;parent.replaceChildren(...sortedCategories().map(c=>{
     const b=element('button','');b.type='button';b.setAttribute('aria-pressed',String(c.id===selected));b.title=c.name;b.append(iconTile(c.id),element('span','quick-name',c.name));b.addEventListener('click',()=>{q('#money-category').value=c.id;updateExpenseCategoryPreview();renderQuickSelect();});return b;
   }));}
   function expenseRow(e,editable){const row=element('div','row'),icon=iconTile(e.categoryId),details=element('div','details');details.append(element('div','',e.note||catName(e.categoryId)),element('div','muted',catName(e.categoryId)+' · '+displayDate(e.date)));row.append(icon,details,element('div','amount','−฿'+money(e.amount)));if(editable){const b=element('button','plain');b.append(iconNode('pencil'));b.type='button';b.setAttribute('aria-label','แก้ไข '+(e.note||catName(e.categoryId)));b.addEventListener('click',()=>openExpense(e));row.append(b);}return row;}
@@ -608,11 +628,10 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
     const reportRows=state.expenses.filter(e=>rangeMonths.includes(e.date.slice(0,7))),total=sum(reportRows);
     q('#report-range-label').textContent=reportRange==='month'?monthName(selected):reportRange==='3'?'ย้อนหลัง 3 เดือน':'ปี '+(Number(year)+543);
     q('#report-total').textContent='฿'+money(total);
-    const sums=new Map();reportRows.forEach(e=>sums.set(e.categoryId,(sums.get(e.categoryId)||0)+Math.round(e.amount*100)));
-    let colors=[],current=0;const cats=[...sums].sort((a,b)=>b[1]-a[1]);cats.forEach(([id,cents],i)=>{const percent=total?cents/100/total*100:0;colors.push(`${REPORT_PALETTE[i%REPORT_PALETTE.length]} ${current}% ${current+percent}%`);current+=percent;});
-    q('#report-donut').style.background=total?'conic-gradient('+colors.join(',')+')':'var(--soft)';
-    q('#report-categories').replaceChildren(...cats.map(([id,cents],i)=>{
-      const r=element('div','report-cat-row'),dot=element('span','dot');dot.style.background=REPORT_PALETTE[i%REPORT_PALETTE.length];
+    const cats=categoryTotals(reportRows);
+    q('#report-donut').style.background=categoryGradient(cats)||'var(--soft)';
+    q('#report-categories').replaceChildren(...cats.map(([id,cents])=>{
+      const r=element('div','report-cat-row'),dot=element('span','dot');dot.style.background=categoryColor(id);
       r.append(dot,element('span','label',catName(id)),element('span','num','฿'+money(cents/100)),element('span','share',total?(cents/100/total*100).toFixed(1)+'%':'0%'));return r;
     }));if(!cats.length)q('#report-categories').append(element('div','empty','ไม่มีรายจ่ายในช่วงเวลานี้'));
     const totals=months.map(m=>sum(state.expenses.filter(e=>e.date.startsWith(m))));const max=Math.max(1,...totals);
@@ -625,8 +644,8 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
   }
   function render(){
     const rows=monthRows(),total=sum(rows),budget=state.budgets.find(b=>b.month===q('#money-month').value),remaining=budget?Math.round((budget.amount-total)*100)/100:null,pct=budget?total/budget.amount*100:0;
-    q('#money-total').replaceChildren(element('span','currency','฿'),document.createTextNode(money(total)));q('#money-count').textContent=rows.length+' รายการ';const ringPct=budget?Math.max(0,Math.min(100,pct)):0;q('#money-budget-donut').style.setProperty('--pct',ringPct+'%');q('#money-donut-pct').textContent=budget?Math.round(pct)+'%':'—';q('#money-budget-donut').setAttribute('aria-label',budget?'ใช้ไป '+Math.round(pct)+'% ของงบ':'ยังไม่ได้ตั้งงบ');
-    q('#money-budget-value').textContent=budget?money(budget.amount):'ยังไม่ได้ตั้งงบ';q('#money-budget-sub').textContent=budget?'จากงบประมาณรายเดือน ฿'+money(budget.amount):'ยังไม่ได้กำหนดงบประมาณ';q('#money-budget-donut').dataset.state=!budget?'unset':remaining<0?'over':'normal';q('#money-budget-edit').textContent=budget?'แก้ไขงบ':'ตั้งงบ';q('#money-remaining-label').textContent=remaining!==null&&remaining<0?'เกินงบประมาณ':'งบคงเหลือ';q('#money-remaining').textContent=budget?money(Math.abs(remaining)):'—';
+    q('#money-total').replaceChildren(element('span','currency','฿'),document.createTextNode(money(total)));q('#money-count').textContent=rows.length+' รายการ';const ringPct=budget?Math.max(0,Math.min(100,pct)):0;q('#money-budget-donut').style.setProperty('--pct',ringPct+'%');q('#money-budget-donut').style.background=categoryGradient(categoryTotals(rows))||'#91b8ef';q('#money-donut-pct').textContent=budget?Math.round(pct)+'%':'—';q('#money-budget-donut').setAttribute('aria-label','สัดส่วนรายจ่ายตามหมวดหมู่: '+categoryTotals(rows).map(([id,cents])=>catName(id)+' '+Math.round(cents/100/total*100)+'%').join(', ')+(budget?' · ใช้งบ '+Math.round(pct)+'%':' · ยังไม่ได้ตั้งงบ'));
+    q('#money-budget-value').textContent=budget?money(budget.amount):'ยังไม่ได้ตั้งงบ';q('#money-budget-sub').textContent=budget?'จากงบ ฿'+new Intl.NumberFormat('th-TH',{maximumFractionDigits:2}).format(budget.amount):'ยังไม่ได้ตั้งงบ';q('#money-budget-donut').dataset.state=!budget?'unset':remaining<0?'over':'normal';q('#money-budget-edit').textContent=budget?'แก้ไขงบ':'ตั้งงบ';q('#money-remaining-label').textContent=remaining!==null&&remaining<0?'เกินงบประมาณ':'งบคงเหลือ';q('#money-remaining').textContent=budget?money(Math.abs(remaining)):'—';
     const meter=q('#money-budget-meter');meter.hidden=!budget;meter.dataset.state=remaining!==null&&remaining<0?'over':pct>=80?'near':'normal';meter.setAttribute('aria-valuenow',String(Math.min(Math.max(pct,0),100)));meter.setAttribute('aria-valuetext','ใช้ไป '+money(pct)+'% ของงบ');q('#money-budget-fill').style.width=Math.min(Math.max(pct,0),100)+'%';q('#money-budget-percent').textContent=budget?'ใช้ไป '+money(pct)+'% ของงบ':'กำหนดงบประมาณรายเดือน';q('#money-budget-state').textContent=!budget?'':remaining<0?'เกินงบประมาณ':remaining===0?'ครบงบประมาณ':pct>=80?'ใกล้ถึงงบประมาณ':'';
     renderQuickCats(rows);list(q('#money-recent'),rows.slice(0,3));const term=q('#money-search').value.trim().toLowerCase();const filter=q('#history-category').value;
     groupedHistory([...state.expenses].sort((a,b)=>b.date.localeCompare(a.date)||String(b.createdAt).localeCompare(String(a.createdAt))).filter(e=>(!filter||e.categoryId===filter)&&(e.note+' '+catName(e.categoryId)).toLowerCase().includes(term)));
@@ -676,7 +695,7 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
         const button=element('button','icon-option');button.type='button';button.dataset.icon=name;
         button.title=label;button.setAttribute('aria-label','เลือกไอคอน'+label);
         button.setAttribute('aria-pressed',String(name===selectedIcon));
-        button.append(iconNode(name),element('span','',label));
+        const tile=applyIconColor(element('div','icon category-colored'),CATEGORY_COLORS[name]||'#74839F');tile.append(iconNode(name));button.append(tile,element('span','',label));
         button.addEventListener('click',()=>chooseIcon(name,true));grid.append(button);
       });
       items.push(grid);
@@ -705,7 +724,7 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
   function openCategoryDelete(cat){
     closeCategoryEditor();deleteCategoryRef=cat;
     deleteCategoryCount=state.expenses.filter(e=>e.categoryId===cat.id).length;
-    const targets=state.categories.filter(c=>c.id!==cat.id);
+    const targets=sortedCategories().filter(c=>c.id!==cat.id);
     const select=q('#money-category-transfer');
     select.replaceChildren(...targets.map(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;return o;}));
     q('#money-category-delete-heading').textContent='ลบหมวดหมู่: '+cat.name;
@@ -722,7 +741,7 @@ html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
   }
   function renderCategories(){
     q('#money-category-count').textContent=state.categories.length+' หมวด · ใช้ร่วมกันทุกเดือน';
-    q('#money-category-list').replaceChildren(...state.categories.map(c=>{
+    q('#money-category-list').replaceChildren(...sortedCategories().map(c=>{
       const row=element('div','row'),details=element('div','details');
       const edit=element('button','icon-button category-action'),remove=element('button','icon-button category-action category-remove');
       edit.append(iconNode('pencil'));edit.type='button';edit.setAttribute('aria-label','แก้ไขหมวด '+c.name);edit.title='แก้ไข';edit.addEventListener('click',()=>editCat(c));
